@@ -1,10 +1,10 @@
-# 💬 xmpp-agent
+# 💬 xmpp-agent-cli
 
 ![Bun](https://img.shields.io/badge/Bun-1.5.0%2B-blue?logo=bun) ![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript) ![libomemo.js](https://img.shields.io/badge/libomemo.js-3.0.0-blue) ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-green)
 
 > CLI para que un agente de IA (Claude Code, OpenCode u otro) te envíe y lea mensajes XMPP **cifrados con OMEMO**, a través de tu propio servidor.
 
-Cada ejecución hace una tarea: conecta, envía o lee, y se desconecta. No tiene daemon ni consume recursos en reposo.
+El comando se llama `xmpp-agent`. Cada ejecución hace una tarea: conecta, envía o lee, y se desconecta. No tiene daemon ni consume recursos en reposo.
 
 **Estado:** proyecto personal y experimental. No ha sido auditado por terceros. Ver [Seguridad](#-seguridad).
 

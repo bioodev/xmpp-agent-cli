@@ -1,0 +1,50 @@
+trama 1
+id: xmpp-agent
+tipo: arquitectura
+titulo: xmpp-agent
+subtitulo: Mensajes cifrados de punta a punta entre un agente y una persona
+fuente: Código de xmpp-agent (src/)
+icono: robot-outline
+autor: bioodev
+fecha: dic 2026
+
+insignia: TypeScript en Bun | console
+insignia: licencia GPL-3.0 | license
+
+zona equipo : TU EQUIPO
+  icono: monitor
+  color: 1
+zona servidor : SERVIDOR XMPP PROPIO
+  icono: database
+  color: 2
+zona destino : DESTINATARIO
+  icono: account
+  color: 3
+
+nodo agente [equipo] Agente
+  detalle: ejecuta un comando
+  icono: robot-outline
+nodo local [equipo] Llavero y config
+  detalle: contraseña y lista allow
+  icono: text-box-outline
+nodo cli [equipo] xmpp-agent
+  detalle: cifra y descifra (OMEMO)
+  icono: console
+  columna: 2
+nodo servidor [servidor] WebSocket con TLS
+  detalle: claves públicas y archivo
+  icono: api
+nodo cliente [destino] Cliente XMPP
+  detalle: con OMEMO legacy
+  icono: account
+
+agente -> cli
+local -> cli
+cli -> servidor
+servidor -> cliente
+
+leyenda: 1 | las claves privadas no salen de tu equipo
+cifra: 6 | comandos | console
+limite: Sin daemon: hay que ejecutar read | alert-circle-outline
+limite: Sin salas ni archivos | alert-circle-outline
+limite: Sin auditoría de terceros | alert-circle-outline

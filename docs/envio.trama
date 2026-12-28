@@ -1,0 +1,23 @@
+trama 1
+id: xmpp-agent-envio
+tipo: flujo
+titulo: Qué pasa al ejecutar send
+subtitulo: Si no se puede cifrar, no se envía nada
+fuente: src/commands/send.ts
+
+nodo inicio [inicio] send <jid> <texto>
+nodo permitido [decision] ¿El JID está en allow?
+nodo rechazo [fin] Código 2: no se conecta
+nodo conecta [proceso] Conecta y pide dispositivos y claves
+nodo cifrable [decision] ¿Hay algún dispositivo cifrable?
+nodo sin [fin] Código 3: no se envía nada
+nodo cifra [proceso] Cifra con OMEMO y envía
+nodo ok [fin] Código 0, con o sin recibo
+
+inicio -> permitido
+permitido -> rechazo : no
+permitido -> conecta : sí
+conecta -> cifrable
+cifrable -> sin : no
+cifrable -> cifra : sí
+cifra -> ok

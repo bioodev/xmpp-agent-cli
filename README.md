@@ -1,16 +1,41 @@
-# xmpp-agent
+# 💬 xmpp-agent
 
-CLI para que agentes (por ejemplo, Claude Code u OpenCode) envíen y lean mensajes XMPP **cifrados con OMEMO** a través de un servidor XMPP propio. Cada ejecución hace una tarea: conecta, envía o lee, y se desconecta. No tiene daemon ni consume recursos en reposo.
+![Bun](https://img.shields.io/badge/Bun-canary-blue?logo=bun) ![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript) ![libomemo.js](https://img.shields.io/badge/libomemo.js-3.0.0-blue) ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-green)
 
-> **Estado:** proyecto personal y experimental. No ha sido auditado por terceros. Ver [Seguridad](#seguridad).
+> CLI para que un agente de IA (Claude Code, OpenCode u otro) te envíe y lea mensajes XMPP **cifrados con OMEMO**, a través de tu propio servidor.
 
-## Requisitos
+Cada ejecución hace una tarea: conecta, envía o lee, y se desconecta. No tiene daemon ni consume recursos en reposo.
+
+**Estado:** proyecto personal y experimental. No ha sido auditado por terceros. Ver [Seguridad](#-seguridad).
+
+![Arquitectura: el agente ejecuta xmpp-agent, que cifra en tu equipo y envía por tu servidor XMPP al destinatario](docs/img/arquitectura.png)
+
+## ✨ Qué incluye
+
+- **Cifrado obligatorio:** si no puede cifrar, no envía nada.
+- **Lista permitida:** solo habla con las cuentas que tú indicas.
+- **Pensado para agentes:** salida `--json`, códigos de salida definidos y una [skill](skill/SKILL.md) con instrucciones de uso.
+- **Verificación de identidades:** huellas por dispositivo y confianza al primer uso.
+
+## 🔄 Cómo funciona
+
+Envío de un mensaje:
+
+![Flujo de send: comprueba la lista permitida, pide las claves, cifra y envía; si no puede cifrar, no envía nada](docs/img/envio.png)
+
+Al leer, `read` recoge los mensajes offline y los del archivo del servidor, los descifra, muestra solo los de cuentas permitidas y guarda hasta dónde leyó.
+
+---
+
+## ⚙️ Requisitos
 
 - **Bun** (probado con 1.4.6-canary.1). Las pruebas y el chequeo de tipos funcionan con `bun`; el script `build` usa `--aot`, que es experimental.
 - **`secret-tool`** (paquete `libsecret`, con un servicio Secret Service activo). La contraseña de la cuenta se lee desde el llavero del sistema, así que el CLI está pensado para Linux de escritorio.
 - Una cuenta XMPP accesible por **WebSocket con TLS** (`wss://`). El CLI no usa el puerto 5222.
 
-## Instalación desde un clon
+## 📥 Instalación
+
+Desde un clon:
 
 ```sh
 git clone https://github.com/bioodev/xmpp-agent-cli.git
@@ -24,7 +49,7 @@ bun run build:jit   # alternativa sin AOT, si el build anterior falla
 
 Para ejecutar sin compilar: `bun src/cli.ts <comando>`. Para usar el binario como `xmpp-agent`, copia `xmpp-agent.bin` a un directorio del `PATH` (por ejemplo, `~/.local/bin/xmpp-agent`).
 
-## Configuración
+## 🔧 Configuración
 
 Crea `~/.config/xmpp-agent/config.json` con permisos `600`:
 
@@ -50,7 +75,7 @@ secret-tool store --label="xmpp-agent" service xmpp user agente@example.org
 
 El CLI la obtiene con `secret-tool lookup service xmpp user <jid>`. No la imprime, no la registra y no la escribe en disco.
 
-## Uso
+## 🚀 Uso
 
 | Comando | Qué hace | Salida |
 |---|---|---|
@@ -82,7 +107,7 @@ xmpp-agent send persona@example.org "hola desde el agente"
 xmpp-agent read --from persona@example.org --json
 ```
 
-## Pruebas
+## 🧪 Pruebas
 
 ```sh
 bun test
@@ -90,19 +115,7 @@ bun test
 
 Las pruebas usan un servidor y unas sesiones falsas en memoria (`test/support.ts`). No abren conexiones de red ni envían mensajes. El chequeo de tipos se ejecuta con `bun run typecheck`.
 
-## Seguridad
-
-- **Sin texto en claro.** Si el destinatario no tiene dispositivo cifrable, `send` falla (código 3) y no envía nada. Cada mensaje lleva además un cuerpo de respaldo fijo (`Este mensaje está cifrado con OMEMO.`).
-- **Lista permitida.** `send` solo escribe a JIDs de `allow`. En `read`, los mensajes de otros JIDs se ignoran y su texto nunca se imprime.
-- **Confianza al primer uso (TOFU).** La identidad de cada dispositivo se guarda la primera vez que se ve, y solo después de verificar la firma del bundle. Si una identidad cambia, no se cifra para ese dispositivo hasta que se acepte con `trust`, comparando la huella por otro canal.
-- **Estado local.** `~/.local/share/xmpp-agent/<jid>/` se crea con modo 0700 y sus archivos con 0600. Contiene claves privadas: no debe subirse a ningún repositorio.
-- **Historial en claro.** `history.jsonl` guarda los mensajes sin cifrar en el equipo local. Usa `--no-history` para no escribirlo.
-- **Lock por cuenta.** Dos comandos simultáneos sobre la misma cuenta: el segundo falla con código 4 en lugar de dañar el estado.
-- **Límites de tiempo.** Cada operación de red tiene 30 s; el tiempo total se renueva con cada operación completada y, si se agota, el comando termina con código 1.
-
-**Advertencias.** Este proyecto no ofrece garantías criptográficas formales. Usa `libomemo.js` (una implementación de terceros del protocolo Signal/OMEMO) y el código propio no ha sido auditado. No lo uses para comunicaciones que requieran un nivel de seguridad verificado.
-
-## Límites
+## ⚠️ Limitaciones
 
 - Solo OMEMO **legacy** (`eu.siacs.conversations.axolotl`). No implementa OMEMO 2 (que requiere SCE, XEP-0420).
 - No hay daemon ni reacción automática: los mensajes nuevos solo se leen cuando se ejecuta `read`.
@@ -112,7 +125,7 @@ Las pruebas usan un servidor y unas sesiones falsas en memoria (`test/support.ts
 - `prune-devices --yes` quita también los dispositivos de otros clientes de la misma cuenta.
 - El binario AOT pesa unos 61 MB porque incluye el runtime de Bun. La opción `--aot` es experimental en Bun; si falla, usa `build:jit`.
 
-## Dependencias
+## 📦 Dependencias
 
 | Componente | Versión | Motivo |
 |---|---|---|
@@ -121,7 +134,7 @@ Las pruebas usan un servidor y unas sesiones falsas en memoria (`test/support.ts
 
 Las versiones están fijadas exactas porque es código criptográfico: una actualización se prueba antes de adoptarla.
 
-## Estructura
+## 🗂️ Estructura
 
 ```
 src/cli.ts              entrada y subcomandos
@@ -137,14 +150,38 @@ src/types/              declaraciones de tipos para @xmpp/client
 test/                   pruebas con bun test (sin red)
 skill/SKILL.md          instrucciones para que un agente use el CLI
 docs/decisiones.md      registro de decisiones técnicas
+docs/*.trama            fuente de los diagramas
+docs/img/               diagramas exportados
 ```
 
-## Licencia
+---
+
+## 🔐 Seguridad
+
+- **Sin texto en claro.** Si el destinatario no tiene dispositivo cifrable, `send` falla (código 3) y no envía nada. Cada mensaje lleva además un cuerpo de respaldo fijo (`Este mensaje está cifrado con OMEMO.`).
+- **Lista permitida.** `send` solo escribe a JIDs de `allow`. En `read`, los mensajes de otros JIDs se ignoran y su texto nunca se imprime.
+- **Confianza al primer uso (TOFU).** La identidad de cada dispositivo se guarda la primera vez que se ve, y solo después de verificar la firma del bundle. Si una identidad cambia, no se cifra para ese dispositivo hasta que se acepte con `trust`, comparando la huella por otro canal.
+- **Estado local.** `~/.local/share/xmpp-agent/<jid>/` se crea con modo 0700 y sus archivos con 0600. Contiene claves privadas: no debe subirse a ningún repositorio.
+- **Historial en claro.** `history.jsonl` guarda los mensajes sin cifrar en el equipo local. Usa `--no-history` para no escribirlo.
+- **Lock por cuenta.** Dos comandos simultáneos sobre la misma cuenta: el segundo falla con código 4 en lugar de dañar el estado.
+- **Límites de tiempo.** Cada operación de red tiene 30 s; el tiempo total se renueva con cada operación completada y, si se agota, el comando termina con código 1.
+
+**Advertencias.** Este proyecto no ofrece garantías criptográficas formales. Usa `libomemo.js` (una implementación de terceros del protocolo Signal/OMEMO) y el código propio no ha sido auditado. No lo uses para comunicaciones que requieran un nivel de seguridad verificado.
+
+## 📚 Referencias
+
+| Documento | Contenido |
+|---|---|
+| [Decisiones](docs/decisiones.md) | Decisiones técnicas y su motivo |
+| [Skill para agentes](skill/SKILL.md) | Cuándo y cómo un agente usa el CLI |
+| [Trama](https://github.com/bioodev/trama) | Herramienta con la que están hechos los diagramas |
+
+## ⚖️ Licencia
 
 Copyright (C) Enrique Fernández Mora (@bioodev).
 
 Distribuido bajo la licencia **GPL-3.0-only** (ver [`LICENSE`](LICENSE)). La licencia es compatible con `libomemo.js`, que está bajo GPL-3.0.
 
-## Autoría
+## 👤 Autoría
 
 Proyecto de Enrique Fernández Mora (@bioodev). El código, las pruebas y la documentación se escribieron con agentes de IA, bajo su dirección y revisión. Las decisiones técnicas están en [`docs/decisiones.md`](docs/decisiones.md).

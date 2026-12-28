@@ -1,6 +1,6 @@
 # 💬 xmpp-agent
 
-![Bun](https://img.shields.io/badge/Bun-canary-blue?logo=bun) ![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript) ![libomemo.js](https://img.shields.io/badge/libomemo.js-3.0.0-blue) ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-green)
+![Bun](https://img.shields.io/badge/Bun-1.5.0%2B-blue?logo=bun) ![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript) ![libomemo.js](https://img.shields.io/badge/libomemo.js-3.0.0-blue) ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-green)
 
 > CLI para que un agente de IA (Claude Code, OpenCode u otro) te envíe y lea mensajes XMPP **cifrados con OMEMO**, a través de tu propio servidor.
 
@@ -29,7 +29,15 @@ Al leer, `read` recoge los mensajes offline y los del archivo del servidor, los 
 
 ## ⚙️ Requisitos
 
-- **Bun** (probado con 1.4.6-canary.1). Las pruebas y el chequeo de tipos funcionan con `bun`; el script `build` usa `--aot`, que es experimental.
+- **Bun 1.5.0 o superior.** Versiones probadas en Linux x64 (2026-12-28):
+
+| Versión de Bun | Pruebas y tipos | `bun run build` |
+|---|---|---|
+| 1.5.0 | Pasan | Genera el binario AOT |
+| 1.4.6-canary.1 | Pasan | Genera el binario AOT |
+| 1.4.5 | Pasan | Genera un binario **sin AOT**: ignora la opción sin avisar |
+| 1.3.5 | Fallan | Falla: no lee el formato de `bun.lock` |
+
 - **`secret-tool`** (paquete `libsecret`, con un servicio Secret Service activo). La contraseña de la cuenta se lee desde el llavero del sistema, así que el CLI está pensado para Linux de escritorio.
 - Una cuenta XMPP accesible por **WebSocket con TLS** (`wss://`). El CLI no usa el puerto 5222.
 
@@ -133,7 +141,7 @@ Las pruebas usan un servidor y unas sesiones falsas en memoria (`test/support.ts
 - `read` consulta una página de 50 mensajes por ejecución (`MAX_PAGE`).
 - `history.jsonl` está en claro (ver arriba).
 - `prune-devices --yes` quita también los dispositivos de otros clientes de la misma cuenta.
-- El binario AOT pesa unos 61 MB porque incluye el runtime de Bun. La opción `--aot` es experimental en Bun; si falla, usa `build:jit`.
+- El binario AOT pesa unos 64 MB (con Bun 1.5.0) porque incluye el runtime de Bun. Las opciones `--aot` y `--trim` son experimentales en Bun; si falla, usa `build:jit`.
 
 ## 📦 Dependencias
 

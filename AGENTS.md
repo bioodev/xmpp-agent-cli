@@ -5,7 +5,7 @@ CLI en Bun para que agentes envíen y lean mensajes XMPP cifrados con OMEMO lega
 
 ## Stack y comandos
 
-- Bun canary (1.4.6-canary.1, por `--aot`) · `@xmpp/client` 0.14.0 · `libomemo.js` 3.0.0 (versiones exactas: es código criptográfico).
+- Bun 1.5.0 o superior (por `--aot`) · `@xmpp/client` 0.14.0 · `libomemo.js` 3.0.0 (versiones exactas: es código criptográfico).
 - `bun test` (sin red; servidor y sesiones falsos en `test/support.ts`).
 - `bun src/cli.ts <comando>` o `bun run build` → `xmpp-agent.bin` (AOT + `--trim`; `build:jit` sin AOT). Tras compilar, copiar a `~/.local/bin/xmpp-agent`.
 - Comandos: `whoami`, `send <jid> <texto>`, `read [--from jid]`, `devices <jid>`, `trust <jid> <device-id> [--fingerprint hex]`, `prune-devices [--yes]`; `--json` para agentes y `--no-history` para no escribir el historial.

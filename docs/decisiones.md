@@ -2,6 +2,14 @@
 
 Registro breve de decisiones técnicas, con fecha y motivo. Lo más nuevo arriba.
 
+## 2026-12-28 — Bun 1.5.0 estable como versión mínima
+
+**Qué:** se deja Bun canary; la versión mínima y la del CI pasan a 1.5.0.
+
+**Motivo:** `--aot` llegó a la versión estable. Con 1.5.0 pasan las 52 pruebas y el chequeo de
+tipos, `build` genera el binario AOT (64 MB) y `whoami` funciona con él. 1.4.5 también pasa las
+pruebas, pero su `build` ignora `--aot` sin avisar. 1.3.5 no lee `bun.lock`.
+
 ## 2026-11-26 — Cierre de la revisión de issues
 
 **Qué:** se corrigieron los 13 issues abiertos y se fijaron estas decisiones.

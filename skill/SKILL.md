@@ -15,7 +15,8 @@ xmpp-agent whoami --json   # comprueba cuenta, dispositivo y que el CLI funciona
 ```
 
 Si `xmpp-agent` no está en el PATH, compila el binario con `bun run build` (genera
-`xmpp-agent.bin`) o ejecuta `bun src/cli.ts <comando>` desde el repositorio.
+`xmpp-agent.bin`) o ejecuta `bun src/cli.ts <comando>` desde el repositorio. El código está en
+https://github.com/bioodev/xmpp-agent-cli; clonarlo e instalarlo lo decide la persona.
 
 ## Enviar
 

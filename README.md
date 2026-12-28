@@ -49,6 +49,16 @@ bun run build:jit   # alternativa sin AOT, si el build anterior falla
 
 Para ejecutar sin compilar: `bun src/cli.ts <comando>`. Para usar el binario como `xmpp-agent`, copia `xmpp-agent.bin` a un directorio del `PATH` (por ejemplo, `~/.local/bin/xmpp-agent`).
 
+### Skill para tu agente
+
+La [skill](skill/SKILL.md) le explica a tu agente cuándo y cómo usar el CLI. Se instala con [skills.sh](https://skills.sh):
+
+```bash
+npx skills add bioodev/xmpp-agent-cli
+```
+
+La skill son solo instrucciones: el CLI se instala aparte, con los pasos de arriba.
+
 ## 🔧 Configuración
 
 Crea `~/.config/xmpp-agent/config.json` con permisos `600`:

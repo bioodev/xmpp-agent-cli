@@ -43,7 +43,19 @@ Al leer, `read` recoge los mensajes offline y los del archivo del servidor, los 
 
 ## 📥 Instalación
 
-Desde un clon:
+### Binario para Linux x64
+
+No necesita Bun. Sí necesita `secret-tool` y glibc 2.17 o superior. Desde la [última versión](https://github.com/bioodev/xmpp-agent-cli/releases/latest):
+
+```bash
+curl -LO https://github.com/bioodev/xmpp-agent-cli/releases/download/v0.1.0/xmpp-agent-0.1.0-linux-x64.tar.gz
+curl -LO https://github.com/bioodev/xmpp-agent-cli/releases/download/v0.1.0/SHA256SUMS
+sha256sum -c SHA256SUMS
+tar xzf xmpp-agent-0.1.0-linux-x64.tar.gz xmpp-agent
+install -Dm755 xmpp-agent ~/.local/bin/xmpp-agent
+```
+
+### Desde un clon
 
 ```sh
 git clone https://github.com/bioodev/xmpp-agent-cli.git
